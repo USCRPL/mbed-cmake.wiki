@@ -79,6 +79,31 @@ To use this uploader, you will need to have the `serial` package installed into 
 
 ### Parameters: 
 
+> NXPPROG_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the NXP Bootloader upload method can be activated.
+
+> NXPPROG_BAUD
+
+**Type:** Integer
+
+Baudrate to talk to the bootloader over.
+
+> NXPPROG_OSCFREQ
+
+**Type:** Integer
+
+The bootloader needs to be sent the chip's internal oscillator frequency in order to operate.  See your chip's datasheet section on the bootloader for details.
+
+### Options:
+
+> NXPPROG_COM_PORT
+
+**Type:** Integer
+
+Serial port that the NXP processor is accessible on.
 
 
 
