@@ -7,8 +7,11 @@ This page lists each upload method, its parameters (variables that will have a f
 Once you configure some upload methods, you can then run cmake with the `-DUPLOAD_METHOD=<method>` argument to enable uploading your code to the target.
 
 List of all current upload methods (see below for details):
+- No upload method (`-DUPLOAD_METHOD=NONE`)
 - MBed USB (`-DUPLOAD_METHOD=MBED`)
 - J-Link (`-DUPLOAD_METHOD=JLINK`)
+- pyOCD (`-DUPLOAD_METHOD=PYOCD`)
+- OpenOCD (`-DUPLOAD_METHOD=OPENOCD`)
 - NXP Bootloader (`-DUPLOAD_METHOD=NXPPROG`)
 
 ### Common Parameters (for all methods)
@@ -83,7 +86,39 @@ NOTE: Some older MBed boards will need to have their firmware updated to work wi
 
 **Type:** Bool
 
-Whether the J-Link upload method can be activated.
+Whether the pyOCD upload method can be activated.
+
+> PYOCD_TARGET_NAME
+
+**Type:** String
+
+Name of your processor as passed to the `-t` option of pyOCD.  This is usually the full or partial model number.
+
+> PYOCD_JTAG_SPEED
+
+**Type:** Integer or String
+
+Clock speed of the JTAG connection.  Default is in Hz, but can use k and M suffixes for MHz and GHz
+
+## OpenOCD
+
+This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this configurability comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
+
+OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](http://www.freddiechopin.info/en/download/category/4-openocd).  Once OpenOCD is installed to a standard location (extract the Windows version to Program Files), it should be automatically be detected by CMake.
+
+### Parameters
+
+> OPENOCD_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the OpenOCD upload method can be activated.
+
+> OPENOCD_CHIP_CONFIG_COMMANDS
+
+**Type:** List of Strings
+
+This config option specifies all OpenOCD commands needed to configure the program for your target processor.  At minimum, this should include loading an interface config file and a target config file.  Since these options may need to access scripts in the OpenOCD install dir, CMake provides the variable `OpenOCD_SCRIPT_DIR` which will resolve to the scripts directory of OpenOCD on the current machine.
 
 ## NXP Bootloader
 
@@ -121,7 +156,9 @@ The bootloader needs to be sent the chip's internal oscillator frequency in orde
 
 Serial port that the NXP processor is accessible on.
 
+# Further Customization
 
+These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
 
 
 
