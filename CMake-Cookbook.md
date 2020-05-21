@@ -45,3 +45,14 @@ target_compile_options(foo PRIVATE -funsigned-char)
 Note that MBed and CMake provide good defaults for most compilation options (including warnings and optimization) out of the box.  Check the config file `cmake/MBedOSConfig.cmake` for more info.
 
 Also, be aware that the mbed-cmake toolchain file initializes the `CMAKE_C_FLAGS` and `CMAKE_CXX_FLAGS` variables with the essential flags for your processor the first time you run CMake.  You should **not** attempt to modify these variables on the command line or in your buildscript.  It's very easy to do it incorrectly and accidentally wipe out all of the important flags!  Use the methods above to set compile flags instead.
+
+## Changing the Project Name
+The CMake project name is used in a couple places, such as the window title displayed in some IDEs.  You will probably want to change that from the default of mbed-cmake.  To do this, find this line in the top-level CMakeLists.txt:
+```cmake
+project(mbed-cmake LANGUAGES C CXX ASM)
+```
+You can then change the first argument to whatever you want to name the project.  You can also add VERSION and DESCRIPTION arguments per the [documentation](https://cmake.org/cmake/help/latest/command/project.html), but there are really only useful if you need access to these in other places in your code (such as configuring the version number into your project).
+
+As for changing the banner text, that's up to you :)
+
+
