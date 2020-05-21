@@ -2,7 +2,7 @@ MBed-CMake supports a number of upload methods to help get code onto your device
 
 When you set up your MBed-CMake project, you'll need to configure which upload methods your project supports.  To do this, you'll need to edit the file `cmake/UploadMethodConfig.cmake`.  In this file, you'll add code to control the upload methods that are available for your target, and set the parameters that they need to operate.  
 
-This page lists each upload method, its parameters (variables that will have a fixed value) and its options (variables that are different for different people and will be set when you run CMake).  An example config for RPL's LPC1768-based board has been provided in the template project, and should show how to set these variables.  Since this config is done in standard CMake, it's very easy to add additional logic such as custom options to adjust certain upload methods!
+This page lists each upload method, its parameters (variables that will have a fixed value) and its options (variables that are different for different people and should be set on the command line when you run cmake).  An example config for RPL's LPC1768-based board has been provided in the template project, and should show how to set these variables.  Since this config is done in standard CMake, it's very easy to add additional logic such as custom options to adjust certain upload methods!
 
 Once you configure some upload methods, you can then run cmake with the `-DUPLOAD_METHOD=<method>` argument to enable uploading your code to the target.
 
