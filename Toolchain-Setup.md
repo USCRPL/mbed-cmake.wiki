@@ -1,15 +1,9 @@
 This page explains how to set up ARM GCC on your computer so that you can compile mbed-cmake projects.  Note: If you are setting up an mbed-cmake project for the first time, then you will need to follow the [[Configuration Instructions]] after this guide to set up mbed-cmake for your processor target.
 
 ## On Windows:
-1. Get CMake by downloading it from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.9.
-2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Windows 32-bit Installer), and install it.
-3. Add CMake and the ARM toolchain to your PATH.
-    - On windows, you should do this by going to System and Security >> System >> Advanced System Settings >> Advanced (Tab) >> Environment Variables (Button). Alternatively, you can click the windows key and search for PATH which should bring up an option labeled Edit the system environment variables 
-    - Then find Path under User variables for <your username> 
-    - Highlight it and click Edit
-    - You will now need to add two paths. They should look similar to the ones listed below, but may not be exactly the same. You should go into your Program Files to find the exact path on your machine.
-        - `C:\Program Files (x86)\GNU Tools Arm Embedded\7 2018-q2-update\bin`
-        - `C:\Program Files\CMake\bin`
+1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.9.  Make sure to select "Add CMake to the system PATH for all users"!
+2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Windows 32-bit Installer), and install it.  *Make sure to check "Add path to environment variable" in the installer!*
+3. Reboot your machine so that the changes to your PATH are applied.
 4. Install Python 3 so that you can run python from the command line. Don't forget to click the "add to path" checkbox when installing Python!
 5. Install the Python packages "intelhex" and "prettytable": `python -m pip install intelhex prettytable`.
 
