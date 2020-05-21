@@ -12,7 +12,7 @@ Before doing this, follow the steps on the [[Toolchain Setup]] page to install t
 4. Find the correct MBed name for your target board or processor.  How to do this varies somewhat -- if you have an MBed board you can find your board [here](https://os.mbed.com/platforms/) and look in the top right for the target name.  If you are using an MBed-enabled processor on your own board, you will usually want to use the name of the dev board for that processor, though sometimes the processor name itself will work.
 5. Configure mbed-cmake by running `python3 configure_for_target.py <target name>`.  This will activate MBed OS's build system and generate the configuration files needed by CMake.
 6. Create a build directory (don't build in the source code!) and cd into it.  Then run CMake for the initial configuration: `cmake <path/to/source/dir>`.  As long as your toolchain is installed properly, CMake will configure the project for building.
-    - On Windows, you will likely want to use `cmake "-GMinGW32 Makefiles <path/to/source/dir>"` as your initial CMake command, and then use `mingw32-make` in place of `make` in all commands.
+    - On Windows, if using mingw32-make use `cmake "-GMinGW32 Makefiles <path/to/source/dir>"` as your initial CMake command, and then use `mingw32-make` in place of `make` in all commands.
 7. We've included a hello world program in the project as-is.  You can compile it (and MBed OS itself) with: `make -j2 hello_world`. 
 
 Done!  Your hello world program should build as a .bin file in your source dir.  To set up automatic uploading, refer to the [[Upload Methods]] section for instructions on how to configure this feature.
