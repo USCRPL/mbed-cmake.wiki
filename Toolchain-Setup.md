@@ -1,4 +1,4 @@
-This page explains how to set up ARM GCC on your computer so that you can compile mbed-cmake projects.  Note: If you are setting up an mbed-cmake project for the first time, then you will need to follow the [[Configuration Instructions]] after this guide to set up mbed-cmake for your processor target.
+This page explains how to set up ARM GCC on your computer so that you can compile mbed-cmake projects.  Note: If you are setting up an mbed-cmake project for the first time, then you will need to follow the [[Project-Configuration]] instructions after this guide to set up mbed-cmake for your processor target.
 
 ## On Windows:
 1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.9.  Make sure to select "Add CMake to the system PATH for all users"!
