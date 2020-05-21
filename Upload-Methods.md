@@ -30,7 +30,7 @@ This controls the port that GDB servers will be run on when debugging.  A value 
 
 ## MBed USB Upload Method
 
-This upload method interfaces with standard MBed boards which present themselves as USB drives.  It first removes any other .bin files from the target, then automatically copies the compiled program on.  All that it needs to operate is the path where the MBed device is mounted on your machine.
+This upload method interfaces with standard MBed boards which present themselves as USB drives.  Given the folder where the USB drive is mounted, it first removes any other .bin files from the folder, then automatically copies the compiled program on. 
 
 ### Parameters
 
