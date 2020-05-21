@@ -2,9 +2,9 @@ This page explains how to set up ARM GCC on your computer so that you can compil
 
 ## On Windows:
 1. Get CMake by downloading the installer from [here](https://cmake.org/download/). If you already have CMake installed, make sure it's at least version 3.9.  Make sure to select "Add CMake to the system PATH for all users"!
-2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Windows 32-bit Installer), and install it.  *Make sure to check "Add path to environment variable" in the installer!*
-3. Reboot your machine so that the changes to your PATH are applied.
-4. Install Python 3 so that you can run python from the command line. Don't forget to click the "add to path" checkbox when installing Python!
+2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Windows 32-bit Installer), and install it.  Make sure to check "Add path to environment variable" in the installer!
+3. Install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line. Don't forget to click the "add to path" checkbox when installing Python!
+4. Reboot your machine so that the changes to your PATH are applied.
 5. Install the Python packages "intelhex" and "prettytable": `python -m pip install intelhex prettytable`.
 
 The toolchain should now be set up!
