@@ -55,4 +55,17 @@ You can then change the first argument to whatever you want to name the project.
 
 As for changing the banner text, that's up to you :)
 
+## Importing an MBed Library
+MBed has a huge variety of libraries available to developers, and MBed's regular build system makes adding these libraries easy (if a bit unpredictable).  Adding these to mbed-cmake is a bit more manual, but is still straightforward.  Plus, by storing the library in the project, it's a lot easier to make your own changes and bugfixes!  First, download the library and extract it to a folder somewhere in your project.  Then, create a CMakeLists.txt in this folder and write a buildfile for the library.  Finally, add that directory to the build by calling add_subdirectory() from a higher level buildfile.  
 
+The buildfiles for these libraries are usually quite simple.  Here's an example of one we wrote for [Maxim's MAX31856 driver](https://os.mbed.com/teams/Maxim-Integrated/code/MAX31856/):
+
+```cmake
+set(MAX31856_SOURCES
+        MAX31856.h
+        MAX31856.cpp)
+
+add_library(max31856 STATIC ${MAX31856_SOURCES})
+target_include_directories(max31856 PUBLIC .)
+target_link_libraries(max31856 mbed-os)
+```
