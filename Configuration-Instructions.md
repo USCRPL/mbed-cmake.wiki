@@ -1,7 +1,7 @@
 ## Initial Configuration
 Here's how to initially set up mbed-cmake for your processor and compile a hello world.  You only need to do this once when you initially create a project!
 
-First, follow the steps on the [[Toolchain Setup]] page to install the GNU Arm toolchain on your machine.  You're now ready to start setting up!
+Before doing this, follow the steps on the [[Toolchain Setup]] page to install the GNU Arm toolchain on your machine.
 
 1. Clone or download this repo and rename it as your project folder.
 2. Install the dependencies for MBed OS's build system.  You should be able to do this with `python3 -m pip install --user mbed-src/requirements.txt`, though this may not work on all Python versions.  If it doesn't work, you can will need to open the file and read the list of dependencies and install them manually.
