@@ -37,7 +37,7 @@ The toolchain should now be set up!
 5. Add the following line to your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
 6. Save the file by hitting escape followed by ":wq"
 7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
-8. Next, make sure Pip is installed to your system python.  This depends on your specific distro, but on Ubuntu you should be able to run `sudo apt-get install python3-pip python3-setuptools`.
+8. Next, make sure Pip is installed to your system python.  This depends on your specific distro, but on Ubuntu you should be able to run `sudo apt-get install python3-pip python3-setuptools python3-wheel`.
 9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable`
 
 The toolchain should now be set up!
