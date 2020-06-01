@@ -14,7 +14,7 @@ You will of course need a make tool to use with CMake, and unlike other OSs Wind
 ## On Mac:
 1. Install cmake with brew install cmake in the terminal.
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Mac OS 64 Bit version), and extract it to your downloads folder.
-3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
+3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp -r ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
 4. Now we need to add the toolchain to your PATH.  Navigate to your home directory by typing `cd ~`. Then, create a bash profile if you don't already have one by typing `vim .bash_profile`   
     - If you use zsh, use .zshrc instead of .bash_profile in these steps
 5. Add the following line to the end of your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
@@ -31,7 +31,7 @@ The toolchain should now be set up!
     - For Ubuntu 14.04 and 16.04, use [this PPA](https://software.opensuse.org/download/package?package=cmake&project=science%3Adlr).
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Linux x86_64 Tarball) and extract it to your downloads folder.
-3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
+3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp -r ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
 4. Navigate to your home directory by typing cd ~. Then, create a bash profile if you don't already have one by typing `vim .bash_profile`
     - If you use zsh, use .zshrc instead of .bash_profile in these steps
 5. Add the following line to your .bash_profile file: `export PATH=/usr/local/gcc-arm/bin:$PATH`
