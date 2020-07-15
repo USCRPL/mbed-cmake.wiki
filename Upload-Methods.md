@@ -124,7 +124,7 @@ This config option specifies all OpenOCD commands needed to configure the progra
 
 Uploader that uses the bootloader on certain NXP LPC1XXX and LPC2XXX processors to flash code.  The RPL fork of nxpprog.py is used to do the upload so programming from Windows 10 using FTDI adapters should work fine.
 
-Using this uploader requires some special considerations in your hardware design: Unless you want to manually reset the CPU each time you upload code, the processor's ISP and reset pins must be connected to the serial port.  Specifically, a low on the processor reset pin should be triggered by a high on DTR, and a low on the processor ISP pin should be triggered by a low on RTS.
+Using this uploader requires some special considerations in your hardware design: Unless you want to manually reset the CPU each time you upload code, the processor's ISP and reset pins must be connected to the serial port.  Specifically, a low on the processor reset pin should be triggered by a high on DTR, and a low on the processor ISP pin should be triggered by a high on RTS.
 
 To use this uploader, you will need to have the `serial` package installed into the Python installation that CMake is using.
 
