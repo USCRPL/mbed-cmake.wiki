@@ -158,7 +158,7 @@ Serial port that the NXP processor is accessible on.
 
 # Further Customization
 
-These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
+These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `mbed-cmake/cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
 
 
 
