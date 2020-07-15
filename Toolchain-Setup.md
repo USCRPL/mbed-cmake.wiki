@@ -26,7 +26,7 @@ You will of course need a make tool to use with CMake, and unlike other OSs Wind
 The toolchain should now be set up!
 
 ## On Linux:
-1. Install CMake >= 3.9. 
+1. Install CMake >= 3.12. 
     - If your distro doesn't have a version this recent, you may have to build it from source.
     - For Ubuntu 14.04 and 16.04, use [this PPA](https://software.opensuse.org/download/package?package=cmake&project=science%3Adlr).
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
