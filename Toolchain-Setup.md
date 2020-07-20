@@ -12,7 +12,7 @@ The toolchain should now be set up!
 You will of course need a make tool to use with CMake, and unlike other OSs Windows doesn't come with one out of the box.  I tend to use mingw32-make, with the CMake argument `"-GMinGW Makefiles"`.  mingw32-make is included with MinGW and MSYS2, or if you don't have those installed you can download a standalone version of it [here](https://sourceforge.net/projects/mingw/files/MinGW/Extension/make/mingw32-make-3.80-3/mingw32-make-3.80.0-3.exe/download?use_mirror=managedway&r=https%3A%2F%2Fwww.google.com%2F&use_mirror=managedway).  You can also use [Ninja](https://ninja-build.org/) (with `-GNinja`) for faster builds with better parallization and decreased scanning time.
 
 ## On Mac:
-1. Install cmake with brew install cmake in the terminal.
+1. Install cmake with `brew install cmake` in the terminal.
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Mac OS 64 Bit version), and extract it to your downloads folder.
 3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp -r ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
 4. Now we need to add the toolchain to your PATH.  Navigate to your home directory by typing `cd ~`. Then, create a bash profile if you don't already have one by typing `vim .bash_profile`   
