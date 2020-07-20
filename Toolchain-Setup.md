@@ -14,6 +14,7 @@ You will of course need a make tool to use with CMake, and unlike other OSs Wind
 ## On Mac:
 1. Install cmake with `brew install cmake` in the terminal.
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Mac OS 64 Bit version), and extract it to your downloads folder.
+3. For the GNU ARM toolchain to run on most newer OS X versions, you will likely need to disable Gatekeeper systemwide: `sudo spctl --master-disable`
 3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp -r ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
 4. Now we need to add the toolchain to your PATH.  Navigate to your home directory by typing `cd ~`. Then, create a bash profile if you don't already have one by typing `vim .bash_profile`   
     - If you use zsh, use .zshrc instead of .bash_profile in these steps
