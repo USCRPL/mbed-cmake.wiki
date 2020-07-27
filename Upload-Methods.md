@@ -100,6 +100,14 @@ Name of your processor as passed to the `-t` option of pyOCD.  This is usually t
 
 Clock speed of the JTAG connection.  Default is in Hz, but can use k and M suffixes for MHz and GHz
 
+### Options:
+
+> PYOCD_PROBE_UID
+
+**Type:** String
+
+Probe UID to pass to pyOCD commands.  This selects which upload tool is used when multiple are connected to your computer.  You can get the UIDs from `python -m pyocd list`.
+
 ## OpenOCD
 
 This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this configurability comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
