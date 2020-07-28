@@ -1,0 +1,1 @@
+mbed-cmake supports unit tests with a similar structure to [mbed-cli's unit testing setup](https://os.mbed.com/docs/mbed-os/v6.2/debug-test/unit-testing.html).  You write unit tests using the GTest framework, and mbed-cmake will handle building them into an executable and executing them using CMake's built-in `ctest` test runner.
