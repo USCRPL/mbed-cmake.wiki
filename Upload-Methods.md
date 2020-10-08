@@ -2,17 +2,25 @@ MBed-CMake supports a number of upload methods to help get code onto your device
 
 When you set up your MBed-CMake project, you'll need to configure which upload methods your project supports.  To do this, you'll need to edit the file `cmake/UploadMethodConfig.cmake` in the example project.  In this file, you'll add code to control the upload methods that are available for your target, and set the parameters that they need to operate.  
 
-This page lists each upload method, its parameters (variables that will have a fixed value) and its options (variables that are different for different people and should be set on the command line when you run cmake).  An example config for RPL's LPC1768-based board has been provided in the template project, and should show how to set these variables.  Since this config is done in standard CMake, it's very easy to add additional logic to adjust these variables!
+This page lists each upload method, its parameters (variables that will have a fixed value) and its options (variables that are different for different people and should be set on the command line when you run cmake).  An example config for a Nucleo F429ZI board has been provided in the template project, and should show how to set these variables.  Since this config is done in standard CMake, it's very easy to add additional logic to adjust these variables!
 
 Once you configure some upload methods, you can then run cmake with the `-DUPLOAD_METHOD=<method>` argument to enable uploading your code to the target.
 
-List of all current upload methods (see below for details):
-- No upload method (`-DUPLOAD_METHOD=NONE`)
-- MBed USB (`-DUPLOAD_METHOD=MBED`)
-- J-Link (`-DUPLOAD_METHOD=JLINK`)
-- pyOCD (`-DUPLOAD_METHOD=PYOCD`)
-- OpenOCD (`-DUPLOAD_METHOD=OPENOCD`)
-- NXP Bootloader (`-DUPLOAD_METHOD=NXPPROG`)
+To upload an executable, just run `make flash-xxx`, where xxx is replaced by the name of the executable.
+
+To debug, first run `make start-gdbserver` in one terminal to start up the debug probe server.  Then, you can connect to the GDB server in your debug tool of choice, or run `make debug-xxx` in another terminal to start command-line GDB on the given program.
+
+**All current upload methods (see below for details):**
+|Name|CMake Argument|Supports Uploading|Supports Debugging|Upload Speed|Supported On
+|---|---|---|---|---|---|
+|No upload method|`-DUPLOAD_METHOD=NONE`|❌|❌|N/A|N/A
+|MBed USB|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
+|J-Link|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
+|pyOCD|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
+|OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|?|A number of different debug probes, but requires configuration.
+|NXP Bootloader|`-DUPLOAD_METHOD=NXPPROG`|✔️|❌|Slow|LPC1768, LPC1114 on custom board
+|STM32Cube|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
+
 
 ### Common Parameters (for all methods)
 
@@ -172,9 +180,20 @@ In my testing, STM32Cube is at least 5 times faster than PyOCD at uploading code
 
 To use *STM32CubeProg only*, find the `STM32_Programmer_CLI` executable on your system and pass the `-DSTM32CubeProg_PATH=<path to STM32_Programmer_CLI>` argument to CMake to point to it.  To use the programmer and the debugger, you must first install STM32Cube IDE.  If you installed to the default install location, CMake should find it automatically.  If not, set the `STM32CUBE_IDE_PATH` variable to point to the IDE install dir, which CMake will use to find the other tools.  Note that on Macs this needs to point to the IDE dir inside the app package, e.g. `-DSTM32CUBE_IDE_PATH=/Applications/STM32CubeIDE.app/Contents/Eclipse`
 
+### Parameters: 
+
+> STM32CUBE_CONNECT_COMMAND
+
+**Type:** List
+
+"Connect" (-c) command to pass to the programmer to connect to your target device.  `port=SWD` should be all that's needed for most Mbed boards, but some also seem to need `reset=HWrst`. 
+
+> STM32CUBE_GDBSERVER_ARGS
+
+**Type:** List
+
+Arguments to pass to the ST-Link gdbserver.  `--swd` should be all that's needed in most situations.
+
 # Further Customization
 
 These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `mbed-cmake/cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
-
-
-
