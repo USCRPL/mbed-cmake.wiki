@@ -170,6 +170,8 @@ This uploader uses STMicroelectronics' official upload and debugging tools for i
 
 In my testing, STM32Cube is at least 5 times faster than PyOCD at uploading code to the chip, so if you have a large program it might be worth taking the time to set up.  Also, its debugger seems to be considerably faster at things like setting breakpoints and single-stepping through code.
 
+To use *STM32CubeProg only*, find the `STM32_Programmer_CLI` executable on your system and pass the `-DSTM32CubeProg_PATH=<path to STM32_Programmer_CLI>` argument to CMake to point to it.  To use the programmer and the debugger, you must first install STM32Cube IDE.  If you installed to the default install location, CMake should find it automatically.  If not, set the `STM32CUBE_IDE_PATH` variable to point to the IDE install dir, which CMake will use to find the other tools.  Note that on Macs this needs to point to the IDE dir inside the app package, e.g. `-DSTM32CUBE_IDE_PATH=/Applications/STM32CubeIDE.app/Contents/Eclipse`
+
 # Further Customization
 
 These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `mbed-cmake/cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
