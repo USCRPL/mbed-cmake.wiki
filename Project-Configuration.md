@@ -3,7 +3,7 @@ Here's how to initially set up mbed-cmake for your processor and compile a hello
 
 Before doing this, follow the first steps of the [Getting Started](https://github.com/USCRPL/mbed-cmake/) guide, then follow the steps on the [[Toolchain Setup]] page to install the GNU Arm toolchain on your machine.
 
-1. Install the dependencies for MBed OS's build system.  You should be able to do this with `python3 -m pip install --user mbed-cmake/mbed-src/requirements.txt`, though this may not work on all Python versions.  If it doesn't work, you can will need to open the file and read the list of dependencies and install them manually.
+1. Install the dependencies for MBed OS's build system.  You should be able to do this with `python3 -m pip install -r mbed-cmake/mbed-src/requirements.txt`, though this may not work on all Python versions (On Windows you will need to replace `python3` with `python` and use backslashes in the file path).  If it doesn't work, you can will need to open the file and read the list of dependencies and install them manually.
 2. If you need, set up your mbedignore by editing `mbed-cmake/mbed-src/.mbedignore`.  Info about how to use this file can be found [here](https://os.mbed.com/docs/mbed-os/v5.15/reference/mbed-os-build-rules.html). 
     - A template mbedignore has been provided for you, you can edit this or create a completely new one.  
     - It is highly recommended to add files and directories that you don't need to your mbedignore as this speeds up the build significantly.  You can always unignore them later!
