@@ -1,14 +1,14 @@
-MBed-CMake supports a number of upload methods to help get code onto your device.  Some uploaders also support debugging, and for these CMake will help you by automatically running the needed commands to start a debugging session.
+mbed-cmake supports a number of upload methods to help get code onto your device.  Some uploaders also support debugging, and for these CMake will help you by automatically running the needed commands to start a debugging session.
 
-When you set up your MBed-CMake project, you'll need to configure which upload methods your project supports.  To do this, you'll need to edit the file `cmake/UploadMethodConfig.cmake` in the example project.  In this file, you'll add code to control the upload methods that are available for your target, and set the parameters that they need to operate.  
+In order to enable uploading, you'll need to configure which upload methods your project supports.  To do this, you'll need to create an UploadMethodConfig.cmake file and include it in your top-level CMakeLists.txt.  You can start by using the template UploadMethodConfig.cmake in the example project (which is for Nucleo F429ZI).  You'll then edit it to control the upload methods that are available for your target, and set the parameters that they need to operate.  The different parameters and their values are explained in this document.
 
-This page lists each upload method, its parameters (variables that will have a fixed value) and its options (variables that are different for different people and should be set on the command line when you run cmake).  An example config for a Nucleo F429ZI board has been provided in the template project, and should show how to set these variables.  Since this config is done in standard CMake, it's very easy to add additional logic to adjust these variables!
+This page lists each upload method, its _parameters_ (variables that will have a fixed value) and its _options_ (variables that are different for different people and should be set on the command line when you run cmake).  Since this config is set by standard CMake code, it's very easy to add your own additional logic (including command line options) to adjust these variables!
 
 Once you configure some upload methods, you can then run cmake with the `-DUPLOAD_METHOD=<method>` argument to enable uploading your code to the target.
 
-To upload an executable, just run `make flash-xxx`, where xxx is replaced by the name of the executable.
+To upload an executable, just run `make flash-xxx`, where xxx is replaced by the name of the executable target.  Don't forget that you can also use `make help` to see the list of all available targets.  Also, for Ninja users, just replace `make` with `ninja` in these commands.
 
-To debug, first run `make start-gdbserver` in one terminal to start up the debug probe server.  Then, you can connect to the GDB server in your debug tool of choice, or run `make debug-xxx` in another terminal to start command-line GDB on the given program.
+To debug, first run `make gdbserver` in one terminal to start up the debug probe server.  Then, you can connect to the GDB server in your debug tool of choice, or run `make debug-xxx` in another terminal to start command-line GDB on the given program.
 
 **All current upload methods (see below for details):**
 |Name|CMake Argument|Supports Uploading|Supports Debugging|Upload Speed|Supported On
@@ -17,7 +17,7 @@ To debug, first run `make start-gdbserver` in one terminal to start up the debug
 |MBed USB|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
 |J-Link|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
 |pyOCD|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
-|OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|?|A number of different debug probes, but requires configuration.
+|OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|(Varies)|A number of different debug probes, but requires configuration.
 |NXP Bootloader|`-DUPLOAD_METHOD=NXPPROG`|✔️|❌|Slow|LPC1768 and LPC1114 on custom boards.
 |STM32Cube|`-DUPLOAD_METHOD=STM32CUBE`|✔️|✔️|Fast|All STMicroelectronics Mbed boards, custom boards with ST_Link probes.
 
@@ -50,7 +50,7 @@ Whether the MBed upload method can be activated.
 
 ### Options
 
-> MBED_PATH
+> MBED_DRIVE_PATH
 
 **Type:** Folder Path
 
@@ -74,11 +74,11 @@ Whether the J-Link upload method can be activated.
 
 The name that your processor is known by to J-link.  These are listed [here](https://www.segger.com/downloads/supported-devices.php).
 
-> JLINK_JTAG_SPEED
+> JLINK_CLOCK_SPEED
 
 **Type:** Integer or String
 
-Clock speed of the JTAG connection.  Accepts either a speed in kHz or "adaptive" to automatically determine speed using the RTCK pin.
+Clock speed of the JTAG or SWD connection.  Accepts either a speed in kHz or "adaptive" to automatically determine speed using the RTCK pin.
 
 ## pyOCD
 
@@ -102,11 +102,11 @@ Whether the pyOCD upload method can be activated.
 
 Name of your processor as passed to the `-t` option of pyOCD.  This is usually the full or partial model number.
 
-> PYOCD_JTAG_SPEED
+> PYOCD_CLOCK_SPEED
 
 **Type:** Integer or String
 
-Clock speed of the JTAG connection.  Default is in Hz, but can use k and M suffixes for MHz and GHz
+Clock speed of the JTAG or SWD connection.  Default is in Hz, but can use k and M suffixes for MHz and GHz
 
 ### Options:
 
@@ -118,7 +118,7 @@ Probe UID to pass to pyOCD commands.  This selects which upload tool is used whe
 
 ## OpenOCD
 
-This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this configurability comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
+This upload method utilizes the [OpenOCD](http://openocd.org/) application to flash and debug your processor.  OpenOCD is highly configurable and supports a huge array of targets, from processors to flash memories to FPGAs.  However, this flexibility comes at a cost: it can be a bit of a pain to configure.  Using OpenOCD with your target requires you to select the appropriate configuration scripts from its vast array of included scripts, or to write your own if there is no appropriate option.  Once this is set up, OpenOCD can then be used as a GDB server and flash programmer.
 
 OpenOCD can be installed through most distro package managers, and Windows binaries can be downloaded from [here](http://www.freddiechopin.info/en/download/category/4-openocd).  Once OpenOCD is installed to a standard location (extract the Windows version to Program Files), it should be automatically be detected by CMake.
 
@@ -138,7 +138,7 @@ This config option specifies all OpenOCD commands needed to configure the progra
 
 ## NXP Bootloader
 
-Uploader that uses the bootloader on certain NXP LPC1XXX and LPC2XXX processors to flash code.  The RPL fork of nxpprog.py is used to do the upload so programming from Windows 10 using FTDI adapters should work fine.
+Uploader that uses the bootloader on certain NXP LPC1XXX and LPC2XXX processors to flash code.  USCRPL's fork of nxpprog.py is used to do the upload so programming from Windows 10 using FTDI adapters should work fine.
 
 Using this uploader requires some special considerations in your hardware design: Unless you want to manually reset the CPU each time you upload code, the processor's ISP and reset pins must be connected to the serial port.  Specifically, a low on the processor reset pin should be triggered by a high on DTR, and a low on the processor ISP pin should be triggered by a high on RTS.
 
@@ -182,6 +182,12 @@ To use *STM32CubeProg only*, find the `STM32_Programmer_CLI` executable on your 
 
 ### Parameters: 
 
+> STM32CUBE_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the STM32Cube upload method can be activated.
+
 > STM32CUBE_CONNECT_COMMAND
 
 **Type:** List
@@ -194,6 +200,15 @@ To use *STM32CubeProg only*, find the `STM32_Programmer_CLI` executable on your 
 
 Arguments to pass to the ST-Link gdbserver.  `--swd` should be all that's needed in most situations.
 
+### Options:
+
+> STM32CUBE_PROBE_SN
+
+**Type:** String
+
+Serial number of the ST-Link probe to connect to.  If blank, will connect to any probe.  You can get the list of serial numbers plugged into your machine with `STM32_Programmer_CLI -l`.
+
+
 # Further Customization
 
-These configurable options don't cover every single option that each uploader provides, not by a long shot; they're simply some reasonable defaults that you will probably want to set for each uploader.  To customize the commands used further, you can edit the target creator code in `mbed-cmake/cmake/UploadMethods.cmake`.  Just find the if statement block for your uploader, then edit the appropriate add_custom_target() command block to add your needed arguments.
+These configurable options don't cover every single option that each uploader provides.  To customize the commands used further, you can create your own uploader CMake module for your needs.  First, copy one of the cmake scripts under `mbed-cmake/upload_methods` to your own project (make sure that the location you add it to is on `CMAKE_MODULE_PATH`).  Then, give it a new name, and change all variables using the old name to use the new name (e.g. `UPLOAD_JLINK_FOUND` -> `UPLOAD_MYMETHOD_FOUND`).  Next, make the changes you need to the options and commands used, and add any needed configuration settings to your buildscript (including `UPLOAD_MYMETHOD_ENABLED`).  Finally, you can activate the new upload method by passing the name to CMake via `-DUPLOAD_METHOD=MYMETHOD`.
