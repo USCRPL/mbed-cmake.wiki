@@ -13,8 +13,8 @@ You will of course need a make tool to use with CMake, and unlike other OSs Wind
 
 ## On Mac:
 1. Install cmake with `brew install cmake` in the terminal.
-2. Add a Brew remote for the ARM toolchain: `brew tap ArmMbed/homebrew-formulae`
-3. Install the toolchain: `brew install arm-none-eabi-gcc
+2. Add a Brew remote for the ARM toolchain: `brew tap osx-cross/arm`
+3. Install the toolchain: `brew install arm-gcc-bin`
 8. Next, make sure Pip is installed to your system python.  In a terminal, run `sudo -H python3 -m easy_install pip` 
 9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable`
 
