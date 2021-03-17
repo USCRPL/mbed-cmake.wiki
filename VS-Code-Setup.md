@@ -40,6 +40,8 @@ board:
 
 ![Variant list](https://app.box.com/shared/static/9q6ym5o29wajehiu1pono2d5tisdy1ig.png)
 
+NOTE: if you change variants later, you must do a full rebuild of your project (`CMake: Delete Cache and Reconfigure`) or build flags may be wrong.
+
 5. Configure the project.  Use Ctrl-Shift-P and find `CMake: Configure`.  Note: As of mbed-cmake 1.6.0, you should not need to select a kit, VS Code should find the compilers automatically once CMake has configured.
 6. If there's a popup asking if CMake should provide IntelliSense information, say yes!
 7. Done!
@@ -48,3 +50,6 @@ board:
 1. Select your target.   Use Ctrl-Shift-P and find `CMake: Set Build Target`.  Then, choose the target you want from the list.  Just like on the command line, targets starting with `flash-` flash a program to your Mbed board, while others just build the code.
 2. Start a build, either by pressing the Build button on the bottom toolbar or by pressing F7.  The code should compile!
 
+## Debugging
+As of mbed-cmake 1.6.0, if you have selected a configuration that supports debugging, mbed-cmake will auto-generate a launch.json that will configure VS Code for debugging.
+To access debugging, first build the gdbserver target.  Then, while it's running, go to the Run pane on the left, select your target at the top, then click the play button to start debugging.
