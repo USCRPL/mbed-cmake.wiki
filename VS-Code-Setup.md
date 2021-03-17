@@ -43,3 +43,8 @@ board:
 5. Configure the project.  Use Ctrl-Shift-P and find `CMake: Configure`.  Note: As of mbed-cmake 1.6.0, you should not need to select a kit, VS Code should find the compilers automatically once CMake has configured.
 6. If there's a popup asking if CMake should provide IntelliSense information, say yes!
 7. Done!
+
+## Building and Flashing
+1. Select your target.   Use Ctrl-Shift-P and find `CMake: Set Build Target`.  Then, choose the target you want from the list.  Just like on the command line, targets starting with `flash-` flash a program to your Mbed board, while others just build the code.
+2. Start a build, either by pressing the Build button on the bottom toolbar or by pressing F7.  The code should compile!
+
