@@ -15,7 +15,7 @@ Before doing this, follow the first steps of the [Getting Started](https://githu
     - On Windows, if using mingw32-make use `cmake "-GMinGW32 Makefiles <path/to/source/dir>"` as your initial CMake command, and then use `mingw32-make` in place of `make` in all commands.
 7. We've included a hello world program in the project as-is.  You can compile it (and MBed OS itself) with: `make -j2 hello_world`. 
 
-Done!  Your hello world program should build as a .bin file in your source dir.  To set up automatic uploading, refer to the [[Upload Methods]] section for instructions on how to configure this feature.
+Done!  Your hello world program should build as a .bin and a .hex file in your source dir.  To set up automatic uploading, refer to the [[Upload Methods]] section for instructions on how to configure this feature.
 
 ## Subsequent Setup
 Once a project has been initially configured following the steps above, setup on other computers is much easier.  All that you need to do after cloning the project is install the toolchain and run the CMake configuration (see Step 6 above).
