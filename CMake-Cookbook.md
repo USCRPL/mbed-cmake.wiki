@@ -2,7 +2,7 @@ Here's how to do a couple of common tasks in your program's CMake buildfiles:
 
 ## Adding an Executable
 
-To add a new executable which can be flashed onto an MBed processor, you'll need to use the `add_mbed_executable()` function.  This works just like CMake's [add_executable()](https://cmake.org/cmake/help/latest/command/add_executable.html), except that it runs some MBed-specific code as well (creating the .bin file, printing the memory map, etc.).  It will also automatically take care of linking mbed-os to your executable.
+To add a new executable which can be flashed onto an Mbed processor, you'll need to use the `add_mbed_executable()` function.  This works just like CMake's [add_executable()](https://cmake.org/cmake/help/latest/command/add_executable.html), except that it runs some Mbed-specific code as well (creating the .bin file, printing the memory map, etc.).  It will also automatically take care of linking mbed-os to your executable.
 
 Here's an example:
 
@@ -13,9 +13,9 @@ add_mbed_executable(foo ${FOO_SOURCES})
 
 ## Adding a Library
 
-Code libraries can be created using the standard CMake method.  Make sure to create only static libraries, shared libraries aren't supported for bare-metal targets like MBeds.  
+Code libraries can be created using the standard CMake method.  Make sure to create only static libraries, shared libraries aren't supported for bare-metal targets like Mbeds.  
 
-If the code being built needs access to MBed OS, you will need to link the `mbed-os` library using `target_link_libraries()`.  Note that since these are static libraries no actual link step is performed, this just pulls in the needed flags and includes from mbed-os.
+If the code being built needs access to Mbed OS, you will need to link the `mbed-os` library using `target_link_libraries()`.  Note that since these are static libraries no actual link step is performed, this just pulls in the needed flags and includes from mbed-os.
 
 ```cmake
 set(LIBBAR_SOURCES bar.cpp)
@@ -42,7 +42,7 @@ You can also add flags to an individual target (and optionally all other things 
 target_compile_options(foo PRIVATE -funsigned-char)
 ```
 
-Note that MBed and CMake provide good defaults for most compilation options (including warnings and optimization) out of the box.  Check the config file `cmake/MBedOSConfig.cmake` for more info.
+Note that Mbed and CMake provide good defaults for most compilation options (including warnings and optimization) out of the box.  Check the config file `cmake/MBedOSConfig.cmake` for more info.
 
 Also, be aware that the mbed-cmake toolchain file initializes the `CMAKE_C_FLAGS` and `CMAKE_CXX_FLAGS` variables with the essential flags for your processor the first time you run CMake.  You should **not** attempt to modify these variables on the command line or in your buildscript.  It's very easy to do it incorrectly and accidentally wipe out all of the important flags!  Use the methods above to set compile flags instead.
 
