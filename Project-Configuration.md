@@ -18,7 +18,7 @@ Before doing this, follow the first steps of the [Getting Started](https://githu
 Done!  Your hello world program should build as a .bin file in your source dir.  To set up automatic uploading, refer to the [[Upload Methods]] section for instructions on how to configure this feature.
 
 ## Subsequent Setup
-Once a project has been initially configured following the steps above, setup on new other is much easier.  All that you need to do after cloning the project is install the toolchain and run the CMake configuration (see Step 6 above).
+Once a project has been initially configured following the steps above, setup on other computers is much easier.  All that you need to do after cloning the project is install the toolchain and run the CMake configuration (see Step 6 above).
 
 ## Rerunning Configuration
 If you change your MBed ignore or config files, or if you want to switch to a different MBed target, then you will need to rerun the initial configuration process.  First, follow the initial configuration guide through step 6 to regenerate the config files.  Then, you need to *delete and recreate your CMake build directories*.  This is very important, if you don't do this it can lead to your code being built with the wrong flags for your processor.   Then, you can recreate new build directories from scratch and compile as before.
