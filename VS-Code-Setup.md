@@ -3,7 +3,7 @@ mbed-cmake and Visual Studio Code make a solid pair, and provide an editing expe
 ## Opening the Project
 1. Make sure the "C/C++", "CMake Tools", "Native Debug", and "CMake" extensions are installed.
 2. In VS Code, go to File > Open Workspace and select your project folder.
-3. Set up your CMake options.  You can do this through [cmake.configureSettings](https://vector-of-bool.github.io/docs/vscode-cmake-tools/settings.html#cmake-configuresettings) in settings.json.  However, if your project supports multiple targets, you will need to handle this using a [CMake variants file](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/variants.md).  Here's one I wrote for my project with three boards:
+3. Optional: Set up your CMake options.  You can do this through [cmake.configureSettings](https://vector-of-bool.github.io/docs/vscode-cmake-tools/settings.html#cmake-configuresettings) in settings.json.  However, if your project supports multiple targets, you will need to handle this using a [CMake variants file](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/variants.md).  Here's one I wrote for my project with three boards:
 ```cmake
 buildType:
   default: RelWithDebInfo
