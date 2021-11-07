@@ -14,7 +14,8 @@ To debug, first run `make gdbserver` in one terminal to start up the debug probe
 |Name|CMake Argument|Supports Uploading|Supports Debugging|Upload Speed|Supported On
 |---|---|---|---|---|---|
 |No upload method|`-DUPLOAD_METHOD=NONE`|❌|❌|N/A|N/A
-|MBed USB|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards
+|MBed Tools|`-DUPLOAD_METHOD=MBED`|✔️|❌|Fast|All Mbed Boards, no WSL host OS support
+|MBed File Copy|`-DUPLOAD_METHOD=MBEDCOPY`|✔️|❌|Fast|All Mbed Boards, recommended for WSL hosts
 |J-Link|`-DUPLOAD_METHOD=JLINK`|✔️|✔️|Fast|Mbed boards with J-Link On-Board.  Custom boards with a J-Link probe.
 |pyOCD|`-DUPLOAD_METHOD=PYOCD`|✔️|✔️|Medium|Almost all Mbed boards.  Custom boards with an ST-Link or DAPLink probe.
 |OpenOCD|`-DUPLOAD_METHOD=OPENOCD`|✔️|✔️|(Varies)|A number of different debug probes, but requires configuration.
@@ -36,9 +37,9 @@ This sets the default upload method that CMake will use if one is not explicitly
 
 This controls the port that GDB servers will be run on when debugging.  A value higher than 1024 is recommended to allow debugging without root on Linux/Mac.
 
-## MBed USB Upload Method
+## Mbed Tools Upload Method
 
-This upload method interfaces with standard MBed boards which present themselves as USB drives.  The Mbed python tools are used to automatically locate and flash boards connected to the system.
+This upload method interfaces with standard MBed boards which present themselves as USB drives.  The Mbed python tools are used to automatically locate and flash boards connected to the system.  So, you will need the `mbed-os-tools` Python package installed.
 
 ### Parameters
 
@@ -63,6 +64,28 @@ On some boards, Mbed Tools has to connect to the board's serial port in order to
 **Type:** String
 
 UID of the Mbed board to be programmed.  This is only needed if multiple of the same target are connected to your machine -- if it is not set, any one target will be flashed.  You can get a the list of UIDs from `python -m pyocd list`.
+
+## Mbed File Copy Upload Method
+
+This upload method works through the simplest method possible: it just copies the .bin file from your build dir onto the Mbed device's virtual drive.
+
+*Notes for Windows*: Some STMicro devices don't seem to play well with CMake's built-in file copying routine, and will freeze when code is copied to them using it.  To work around this, make sure a "cp" command is available on your path, e.g. from [here](http://gnuwin32.sourceforge.net/packages/coreutils.htm), and the buildscript will use it instead of the 
+
+### Parameters
+
+> MBEDCOPY_UPLOAD_ENABLED
+
+**Type:** Bool
+
+Whether the Mbed file copy upload method can be activated.
+
+### Options
+
+> MBED_TARGET_UID
+
+**Type:** String
+
+Path to copy the file to.  Set this to the mount point / drive letter of the Mbed device.  Note: On Windows, you need a trailing _forward slash_ after the drive letter, or things won't work right, e.g. `-DMBED_PATH=D:/`.
 
 ## J-Link Upload Method
 
@@ -96,11 +119,11 @@ Interface to use with J-Link.  Should be "JTAG" or "SWD".  Defaults to JTAG if n
 
 ## pyOCD
 
-This upload method utilizes MBed's own [pyOCD](https://github.com/mbedmicro/pyOCD) application to flash and debug your processor.  pyOCD mainly supports the CMSIS-DAP, DAPLink, and STLink debug probes integrated into MBed dev boards, but can also use standalone DAP-based programmers and has experimental support for the J-Link probe.  Unlike all other debugging programs, pyOCD has the ability to recognize and display the threads that are currently running in MBed RTOS.  This makes it the most convenient debugging solution for many MBed applications.
+This upload method utilizes Mbed's own [pyOCD](https://github.com/mbedmicro/pyOCD) application to flash and debug your processor.  pyOCD mainly supports the CMSIS-DAP, DAPLink, and STLink debug probes integrated into Mbed dev boards, but can also use standalone DAP-based programmers and has experimental support for the J-Link probe.  Unlike all other debugging programs, pyOCD has the ability to recognize and display the threads that are currently running in Mbed RTOS.  This makes it the most convenient debugging solution for many MBed applications.
 
 Installation of pyOCD is usually as simple as `python3 -m pip install pyocd`, though on some platforms there are additional binary components that need to be installed for certain debug probes.
 
-NOTE: Some older MBed boards will need to have their firmware updated to work with pyOCD.
+NOTE: Some older Mbed boards will need to have their firmware updated to work with pyOCD.
 
 ### Parameters
 
