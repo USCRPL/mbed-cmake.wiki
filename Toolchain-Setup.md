@@ -5,7 +5,7 @@ This page explains how to set up ARM GCC on your computer so that you can compil
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Windows 32-bit Installer), and install it.  Make sure to check "Add path to environment variable" in the installer!
 3. Install [Python 3](https://www.python.org/downloads/) so that you can run python from the command line. Don't forget to click the "add to path" checkbox when installing Python!
 4. Reboot your machine so that the changes to your PATH are applied.
-5. Install the Python packages "intelhex" and "prettytable": `python -m pip install intelhex prettytable`.
+5. Install the Python packages "intelhex", "prettytable", and "future": `python -m pip install intelhex prettytable future`.
 
 The toolchain should now be set up!
 
@@ -16,23 +16,16 @@ You will of course need a make tool to use with CMake, and unlike other OSs Wind
 2. Add a Brew remote for the ARM toolchain: `brew tap osx-cross/arm`
 3. Install the toolchain: `brew install arm-gcc-bin`
 8. Next, make sure Pip is installed to your system python.  In a terminal, run `sudo -H python3 -m easy_install pip` 
-9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable`
+9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable future`
 
 The toolchain should now be set up!
 
-## On Ubuntu Linux:
+## On Linux:
 1. Install CMake >= 3.12. 
-    - For Ubuntu 14.04 and 16.04, use [this PPA](https://software.opensuse.org/download/package?package=cmake&project=science%3Adlr).
-    - For newer Ubuntu, `sudo apt-get install cmake` should work
-2. Install the GNU Arm toolchain: `sudo apt-get install gcc-arm-none-eabi`
-8. Next, make sure Pip is installed to your system python. You should be able to run `sudo apt-get install python3-pip python3-setuptools python3-wheel`.
-9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable`
-
-## On Linux (other distros):
-1. Install CMake >= 3.12. 
-    - If your distro doesn't have a version this recent, you may have to build it from source.
+    - For most recent distros, e.g. Ubuntu 18.04 and newer, you can just use the package manager CMake package.
     - For Ubuntu 14.04 and 16.04, use [this PPA](https://software.opensuse.org/download/package?package=cmake&project=science%3Adlr).
     - Many distros can also utilize the [CMake snap package](https://snapcraft.io/cmake). 
+    - Otherwise, if your distro doesn't have a version recent enough, you may have to build it from source.
 2. Download the GNU ARM toolchain from [ARM's website](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads) (get the Linux x86_64 Tarball) and extract it to your downloads folder.
 3. Using the terminal, copy the entire folder to /usr/local on your machine by running this command: `sudo cp -r ~/Downloads/gcc-armXXXX /usr/local/gcc-arm`  (replace "gcc-armXXXX" with the full name of the folder you extracted).
 4. Navigate to your home directory by typing cd ~. Then, create a bash profile if you don't already have one by typing `vim .bash_profile`
@@ -41,7 +34,8 @@ The toolchain should now be set up!
 6. Save the file by hitting escape followed by ":wq"
 7. Restart all terminal windows or run `source ~/.bash_profile` in all open terminal windows.
 8. Next, make sure Pip is installed to your system python.  This depends on your specific distro, but on Ubuntu you should be able to run `sudo apt-get install python3-pip python3-setuptools python3-wheel`.
-9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable`
+9. Now, install the needed packages for the build system: `sudo -H python3 -m pip install intelhex prettytable future`
 
+_note: We do not recommend using the official Debian/Ubuntu `gcc-arm-none-eabi` package due to an as-yet-unfixed [bug](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=953844) that prevents proper compilation of Mbed OS.  As far as we can tell, the zip files downloaded from ARM do not have this bug._
 
 The toolchain should now be set up!
