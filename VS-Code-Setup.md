@@ -36,6 +36,7 @@ board:
       setting:
         TARGET: TransponderV1
 ```
+4. Select your kit.  Click on the bottom bar where it says "No Kit Selected".  Choose "[Unspecified]" from the menu.
 4. Select your variant.  Use Ctrl-Shift-P and find `CMake: Select Variant`. 
 
 ![Variant list](https://app.box.com/shared/static/9q6ym5o29wajehiu1pono2d5tisdy1ig.png)
