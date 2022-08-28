@@ -43,7 +43,7 @@ board:
 
 NOTE: if you change variants later, you must do a full rebuild of your project (`CMake: Delete Cache and Reconfigure`) or build flags may be wrong.
 
-5. Configure the project.  Use Ctrl-Shift-P and find `CMake: Configure`.  Note: As of mbed-cmake 1.6.0, you should not need to select a kit, VS Code should find the compilers automatically once CMake has configured.
+5. The project should now configure.
 6. If there's a popup asking if CMake should provide IntelliSense information, say yes!
 7. Done!
 
